@@ -664,11 +664,135 @@
     margin-bottom: 20px;
   }
 
+  /* Dezembro Vermelho: mesmo "liquid glass" dos temas acima, só trocando a paleta
+     pra vermelho — ver mock aprovado antes de portar aqui. */
+  html.tema-vermelho{
+    --bg: #1f0808;
+    --card: rgba(255,255,255,0.4);
+    --card-2: rgba(255,255,255,0.16);
+    --line: rgba(255,255,255,0.45);
+    --text: #fff;
+    --text-dim: rgba(255,255,255,0.72);
+    --coral: #ff8a70;
+    --yellow: #ffab8a;
+  }
+  html.tema-vermelho body {
+    background:
+      radial-gradient(circle at 15% 8%, rgba(214,40,56,0.25), transparent 35%),
+      radial-gradient(circle at 92% 18%, rgba(255,111,40,0.14), transparent 35%),
+      radial-gradient(circle at 25% 92%, rgba(180,20,80,0.18), transparent 35%),
+      radial-gradient(circle at 30% 15%, #5c1414 0%, #3d0d0d 55%, #1f0808 100%);
+  }
+  html.tema-vermelho .brand h1,
+  html.tema-vermelho .clock .time,
+  html.tema-vermelho .clock .date,
+  html.tema-vermelho .brand .sub2,
+  html.tema-vermelho .fc-t,
+  html.tema-vermelho .fc-s { text-shadow: 0 1px 3px rgba(0,0,0,0.35); }
+  html.tema-vermelho input[type=text] {
+    background: rgba(255,255,255,0.18);
+    border-color: rgba(255,255,255,0.4);
+  }
+  html.tema-vermelho .main-card,
+  html.tema-vermelho .history-item,
+  html.tema-vermelho .empty-hist,
+  html.tema-vermelho .picker-card,
+  html.tema-vermelho .card,
+  html.tema-vermelho .mon-card,
+  html.tema-vermelho .msgs-panel,
+  html.tema-vermelho .hist-tabela {
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.7);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.7), 0 16px 40px rgba(45,8,20,0.3);
+  }
+  html.tema-vermelho .main-card::before, html.tema-vermelho .card::before { opacity: 1; }
+  html.tema-vermelho .recepcao-btn button,
+  html.tema-vermelho button.primary,
+  html.tema-vermelho .msgs-compor button,
+  html.tema-vermelho #bloqAssumir {
+    background: #6b1414;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 16px;
+  }
+  html.tema-vermelho .msg-bolha.minha { background: #6b1414; color: #fff; }
+  html.tema-vermelho .msg-bolha.minha .msg-hora { color: rgba(255,255,255,0.65); }
+  html.tema-vermelho .msgs-badge { background: #fff; color: #5c0d0d; }
+  html.tema-vermelho .msgs-contato.ativo { background: #6b1414; color: #fff; border-color: rgba(255,255,255,0.25); }
+  html.tema-vermelho .chip.ativo { color: #fff; }
+  html.tema-vermelho .main-card { display: flex; flex-direction: column; }
+  html.tema-vermelho .call-room { margin-top: auto; padding-top: 24px; }
+  html.tema-vermelho .bar { display: none; }
+  html.tema-vermelho .repetir-btn,
+  html.tema-vermelho .operador { display: none; }
+  html.tema-vermelho .sub {
+    color: #fff;
+    text-align: center;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  html.tema-vermelho .card h1 {
+    font-size: 34px;
+    margin: 0 0 4px;
+    text-align: center;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+  html.tema-vermelho .rodape-sala { display: none; }
+  html.tema-vermelho .room {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 6px 18px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 999px;
+    color: #5c0d0d;
+    font-weight: 800;
+    font-size: 30px;
+  }
+  html.tema-vermelho .brasao img { filter: drop-shadow(0 4px 10px rgba(74,15,15,0.35)); }
+  html.tema-vermelho .repetir-btn,
+  html.tema-vermelho .trocar-btn,
+  html.tema-vermelho .operador button,
+  html.tema-vermelho .mon-btn,
+  html.tema-vermelho .chip {
+    background: rgba(255,255,255,0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 999px;
+  }
+  html.tema-vermelho .sala-btn {
+    background: rgba(255,255,255,0.14);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 16px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  html.tema-vermelho #overlay, html.tema-vermelho #bloqueado { background: rgba(42,12,12,0.94); color: #fff; }
+  html.tema-vermelho #overlay p, html.tema-vermelho #bloqueado p { color: #f3d7d7; }
+  html.tema-vermelho #bloqueado h2 { color: #ffb3b3; }
+  html.tema-vermelho #bloqSair { background: rgba(255,255,255,0.12); color: #fff; }
+  html.tema-vermelho #diagnostico { color: #ad1414; }
+  html.tema-vermelho #view-picker header {
+    justify-content: center;
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 20px;
+  }
+  html.tema-vermelho #view-picker .clock { display: none; }
+  html.tema-vermelho #view-picker .brasao { height: 56px; }
+  html.tema-vermelho #view-picker .recepcao-btn {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 20px;
+  }
+
   /* faixa da campanha: só aparece com o tema ligado; a cor muda por campanha, o
-     resto (layout, posição) é igual pros dois temas */
+     resto (layout, posição) é igual pra todos os temas */
   .faixa-campanha { display: none; }
   html.tema-rosa .faixa-campanha,
-  html.tema-azul .faixa-campanha {
+  html.tema-azul .faixa-campanha,
+  html.tema-vermelho .faixa-campanha {
     display: flex; align-items: center; justify-content: center; gap: 22px;
     color: #fff; padding: 16px 24px;
     margin: 16px 16px 0;
@@ -680,13 +804,16 @@
   }
   html.tema-rosa .faixa-campanha { background: linear-gradient(90deg, #6b1a3f, #8a2a56 55%, #a8456e); }
   html.tema-azul .faixa-campanha { background: linear-gradient(90deg, #0d3b66, #145a9e 55%, #1f7fc7); }
+  html.tema-vermelho .faixa-campanha { background: linear-gradient(90deg, #6b1414, #9e1f1f 55%, #c72f2f); }
   .faixa-campanha svg { flex: none; }
   /* a tela do consultório centraliza o card com flex, então lá a faixa vai fixa no topo
      (senão ela entra como item do flex e fica ao lado do card) */
   html.tema-rosa #view-caller .faixa-campanha,
-  html.tema-azul #view-caller .faixa-campanha { position: fixed; top: 16px; left: 16px; right: 16px; margin: 0; z-index: 2; }
+  html.tema-azul #view-caller .faixa-campanha,
+  html.tema-vermelho #view-caller .faixa-campanha { position: fixed; top: 16px; left: 16px; right: 16px; margin: 0; z-index: 2; }
   html.tema-rosa #view-caller.active,
-  html.tema-azul #view-caller.active { padding: 112px 0 24px; }
+  html.tema-azul #view-caller.active,
+  html.tema-vermelho #view-caller.active { padding: 112px 0 24px; }
   .faixa-campanha .fc-t {
     font-family: 'Manrope', Arial, sans-serif; font-weight: 800;
     font-size: 30px; letter-spacing: 0.14em; line-height: 1;
@@ -715,7 +842,8 @@
     .history-item .sala { font-size: 19px; }
     .operador { margin-top: 18px; padding-top: 14px; }
     html.tema-rosa #view-caller.active,
-    html.tema-azul #view-caller.active { padding-top: 76px; }
+    html.tema-azul #view-caller.active,
+    html.tema-vermelho #view-caller.active { padding-top: 76px; }
   }
 </style>
 </head>
@@ -1358,17 +1486,19 @@ function vigiarVersao(podeRecarregar) {
 }
 
 
-// tema sazonal: em outubro e novembro o painel usa as cores da campanha do mês (ver
-// .tema-rosa e .tema-azul no CSS). Roda junto do relógio, então a virada de mês
-// acontece sozinha, sem deploy.
+// tema sazonal: em outubro, novembro e dezembro o painel usa as cores da campanha do
+// mês (ver .tema-rosa, .tema-azul e .tema-vermelho no CSS). Roda junto do relógio,
+// então a virada de mês acontece sozinha, sem deploy.
 const CAMPANHAS_SAZONAIS = {
   9: { classe: 'tema-rosa', titulo: 'OUTUBRO ROSA', sub: 'Faça o autoexame. Procure a UBS.', aria: 'Campanha Outubro Rosa' },
-  10: { classe: 'tema-azul', titulo: 'NOVEMBRO AZUL', sub: 'Cuide da sua saúde. Faça o check-up.', aria: 'Campanha Novembro Azul' }
+  10: { classe: 'tema-azul', titulo: 'NOVEMBRO AZUL', sub: 'Cuide da sua saúde. Faça o check-up.', aria: 'Campanha Novembro Azul' },
+  11: { classe: 'tema-vermelho', titulo: 'DEZEMBRO VERMELHO', sub: 'Previna-se. Faça o teste de HIV/Aids.', aria: 'Campanha Dezembro Vermelho' }
 };
 function aplicarTemaSazonal(agora) {
   const campanha = CAMPANHAS_SAZONAIS[(agora || new Date()).getMonth()];
   document.documentElement.classList.toggle('tema-rosa', campanha?.classe === 'tema-rosa');
   document.documentElement.classList.toggle('tema-azul', campanha?.classe === 'tema-azul');
+  document.documentElement.classList.toggle('tema-vermelho', campanha?.classe === 'tema-vermelho');
   if (!campanha) return;
   document.querySelectorAll('.faixa-campanha').forEach(el => {
     el.setAttribute('aria-label', campanha.aria);
