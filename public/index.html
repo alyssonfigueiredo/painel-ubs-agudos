@@ -1031,6 +1031,20 @@ function iniciarCaller(sala) {
   const btnChamarEl = document.getElementById('btnChamar');
   inputEl.focus();
 
+  // só letras (com acentos), espaço, hífen e apóstrofo (nomes compostos como
+  // "D'Ávila" ou "Maria-José). Bloqueia números e demais símbolos — tanto ao
+  // digitar quanto ao colar, já que o evento "input" dispara nos dois casos.
+  const REGEX_NOME_VALIDO = /^[A-Za-zÀ-ÖØ-öø-ÿ\s'-]*$/;
+  inputEl.addEventListener('input', () => {
+    if (REGEX_NOME_VALIDO.test(inputEl.value)) return;
+    const posOriginal = inputEl.selectionStart;
+    const limpo = inputEl.value.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ\s'-]/g, '');
+    const removidos = inputEl.value.length - limpo.length;
+    inputEl.value = limpo;
+    const pos = Math.max(0, posOriginal - removidos);
+    inputEl.setSelectionRange(pos, pos);
+  });
+
   // mesma sala aberta em 2 PCs = risco de chamado duplicado. Mesma trava da recepção.
   let salaBloqueada = false;
   const travaSala = travaDePapel(db.ref(DB.salasAtivas + '/' + sala), (ativa, outra) => {
@@ -1146,6 +1160,12 @@ function iniciarCaller(sala) {
     if (salaBloqueada || enviando || meuChamado) return;
     const nome = inputEl.value.trim();
     if (!nome) { inputEl.focus(); return; }
+    if (!REGEX_NOME_VALIDO.test(nome)) {
+      feedbackEl.style.color = '#ff8a80';
+      feedbackEl.textContent = 'Nome inválido: use só letras (sem números ou símbolos).';
+      inputEl.focus();
+      return;
+    }
     const naFila = falandoNaTv;
     enviando = true;
     const ref = db.ref(DB.chamadas).push();
