@@ -1687,6 +1687,12 @@ function iniciarCaller(sala) {
     if (salaBloqueada || enviando || meuChamado) return;
     const nome = inputEl.value.trim();
     if (!nome) { inputEl.focus(); return; }
+    if (/\d/.test(nome)) { // nome de paciente nunca tem número: trava colagem de idade/data/prontuário por engano
+      feedbackEl.style.color = '#ff8a80';
+      feedbackEl.textContent = 'Esse campo é só o nome do paciente, sem números. Confira o que foi colado.';
+      inputEl.focus();
+      return;
+    }
     const naFila = falandoNaTv;
     enviando = true;
     const ref = db.ref(DB.chamadas).push();
