@@ -391,6 +391,16 @@
     color: #ffe9e9;
     animation: piscaMudo 1.4s infinite;
   }
+  /* botão de emergência no consultório: pede pra TV cortar a voz/som do chamado
+     atual na hora, sem mutar os próximos (ver painel/parar_anuncio) */
+  .parar-sala-btn {
+    display: block; width: 100%; margin-top: 14px;
+    background: transparent; color: #ffb3b3;
+    border: 1px solid #ff6b6b; padding: 12px 16px;
+    font-weight: 600; font-size: 14px; border-radius: 12px;
+    cursor: pointer; font-family: inherit;
+  }
+  .parar-sala-btn:active, .parar-sala-btn:hover { background: #7a1f1f; color: #ffe9e9; }
   @keyframes piscaMudo {
     0%, 100% { box-shadow: 0 4px 18px rgba(255,107,107,0.15); }
     50% { box-shadow: 0 4px 28px rgba(255,107,107,0.65); }
@@ -939,6 +949,7 @@
     <input type="text" id="nomePaciente" placeholder="Nome do paciente" autocomplete="off" maxlength="80">
     <button class="primary" id="btnChamar">Chamar</button>
     <div class="feedback" id="feedback"></div>
+    <button class="parar-sala-btn" id="btnPararSala">⏹️ Parar anúncio na TV</button>
     <div class="hist-sala" id="historicoSala"></div>
     <button class="trocar-btn msgs-btn" id="btnMsgs" hidden>💬 Mensagens entre consultórios<span class="msgs-badge" id="msgsBadge" hidden>0</span></button>
     <div class="rodape-sala">
@@ -1215,6 +1226,9 @@ const DB = {
   // relatório do áudio da TV (pra diagnosticar de longe, sem ninguém apertar tecla lá)
   tvStatus: 'painel/tv_status',
   testeSom: 'painel/teste_som',
+  // botão de emergência "Parar anúncio" no consultório: pede pra TV cortar a voz/som
+  // do chamado em andamento na hora (ver iniciarCaller/iniciarRecepcao)
+  pararAnuncio: 'painel/parar_anuncio',
   tvUltimoSinal: 'painel/tv_ultimo_sinal',
   salasUltimoSinal: 'painel/salas_ultimo_sinal',
   // cadastro de todo PC/aba que já abriu /recepcao (chave = id fixo do aparelho, em
@@ -1736,6 +1750,24 @@ function iniciarCaller(sala) {
 
   btnChamarEl.onclick = chamar;
   inputEl.addEventListener('keydown', e => { if (e.key === 'Enter') chamar(); });
+
+  // botão de emergência: pede pra TV cortar a voz/som do que estiver anunciando agora
+  // (e os repiques daquele chamado), sem mutar os chamados seguintes. A TV decide se
+  // há algo pra cortar — ver DB.pararAnuncio em iniciarRecepcao
+  const btnPararSala = document.getElementById('btnPararSala');
+  btnPararSala.onclick = () => {
+    db.ref(DB.pararAnuncio).set({ pedido: firebase.database.ServerValue.TIMESTAMP, sala: sala })
+      .then(() => {
+        feedbackEl.style.color = '';
+        feedbackEl.textContent = 'Pedido de parar enviado pra TV.';
+        setTimeout(() => { feedbackEl.textContent = ''; }, 4000);
+      })
+      .catch(err => {
+        feedbackEl.style.color = '#ff8a80';
+        feedbackEl.textContent = 'Erro ao pedir pra parar: ' + err.message;
+      });
+  };
+
   vigiarVersao(() => true);
 }
 
@@ -1893,6 +1925,7 @@ function iniciarRecepcao() {
   let finalizarFalaAtual = null; // libera a trava estado/falando — pause() sozinho NÃO dispara onended/onerror
   let ultimoChamado = null;
   let mudo = localStorage.getItem('painel_mudo') === '1';
+  let pararChamado = false; // true só durante o chamado atual: corta os repiques dele, sem mutar os próximos
 
   // SÓ UMA recepção fala (ver travaDePapel). Bloqueada = modo espelho: mostra os
   // chamados, não fala. Quem fala é a outra, até alguém clicar no aviso desta.
@@ -1974,6 +2007,33 @@ function iniciarRecepcao() {
     }
     atualizarBotaoMudo();
   };
+
+  // botão "Parar anúncio" do consultório (ver iniciarCaller): pedido chega por aqui e
+  // corta a voz/som do chamado em andamento na hora (fala e qualquer repique dele),
+  // sem mutar os próximos chamados. Mesmo corte do "Silenciar voz", mas sem persistir
+  // estado nenhum. Mesmo padrão do teste de som remoto (painel/teste_som) logo abaixo
+  function pararAnuncioAgora() {
+    pararChamado = true;
+    if (audioAtual) audioAtual.pause();
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (finalizarFalaAtual) finalizarFalaAtual();
+  }
+  let ultimoPedidoParar = 0;
+  let primeiraLeituraParar = true;
+  db.ref(DB.pararAnuncio).on('value', snap => {
+    const p = snap.val();
+    if (primeiraLeituraParar) {
+      // pedido que já estava no banco quando a TV abriu não é novo: só anota
+      primeiraLeituraParar = false;
+      if (p && p.pedido) ultimoPedidoParar = p.pedido;
+      return;
+    }
+    if (!p || !p.pedido || p.pedido <= ultimoPedidoParar) return;
+    ultimoPedidoParar = p.pedido;
+    if (!ativaFalando) return; // espelho não reage; só a TV que fala
+    if (agoraServidor() - p.pedido > 10000) return; // pedido velho: ignora
+    pararAnuncioAgora();
+  });
 
   statusEl.textContent = 'voz: /tts (Google Orus), reserva: navegador (' + VOZ_LANG + ')';
   let utteranceAtual = null; // o Chrome perde onend/onerror se o objeto for coletado no meio
@@ -2497,6 +2557,7 @@ function iniciarRecepcao() {
     renderFila();
     if (processando || filaChamados.length === 0) return;
     processando = true;
+    pararChamado = false; // chamado novo: o botão Parar volta a valer só pra ele
     const chamado = filaChamados.shift();
     renderFila();
     marcarNoAr(chamado);
@@ -2521,7 +2582,7 @@ function iniciarRecepcao() {
   // fala o chamado N vezes, com uma pausa curta entre elas
   function anunciar(chamado, vezes, aoTerminar) {
     falar(textoChamado(chamado), () => {
-      if (vezes > 1 && !mudo) setTimeout(() => anunciar(chamado, vezes - 1, aoTerminar), 900);
+      if (vezes > 1 && !mudo && !pararChamado) setTimeout(() => anunciar(chamado, vezes - 1, aoTerminar), 900);
       else aoTerminar();
     });
   }
@@ -2577,6 +2638,7 @@ function iniciarRecepcao() {
   btnRepetir.onclick = () => {
     if (!ultimoChamado || processando) return;
     processando = true;
+    pararChamado = false;
     marcarNoAr(ultimoChamado);
     anunciar(ultimoChamado, 1, () => { processando = false; limparNoAr(); processarFila(); });
   };
