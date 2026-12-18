@@ -800,21 +800,21 @@
   /* Janeiro Roxo: mesmo "liquid glass" dos temas acima, só trocando a paleta
      pra roxo — ver mock aprovado antes de portar aqui. */
   html.tema-roxo{
-    --bg: #1a0f2e;
+    --bg: #2a2140;
     --card: rgba(255,255,255,0.4);
     --card-2: rgba(255,255,255,0.16);
     --line: rgba(255,255,255,0.45);
     --text: #fff;
     --text-dim: rgba(255,255,255,0.72);
-    --coral: #c79aff;
-    --yellow: #d8b8ff;
+    --coral: #c9a8ff;
+    --yellow: #e0c8ff;
   }
   html.tema-roxo body {
     background:
-      radial-gradient(circle at 15% 8%, rgba(124,58,237,0.25), transparent 35%),
-      radial-gradient(circle at 92% 18%, rgba(167,78,255,0.16), transparent 35%),
-      radial-gradient(circle at 25% 92%, rgba(90,40,180,0.18), transparent 35%),
-      radial-gradient(circle at 30% 15%, #432270 0%, #2c1650 55%, #1a0f2e 100%);
+      radial-gradient(circle at 15% 8%, rgba(167,139,250,0.28), transparent 35%),
+      radial-gradient(circle at 92% 18%, rgba(196,160,255,0.18), transparent 35%),
+      radial-gradient(circle at 25% 92%, rgba(139,110,210,0.2), transparent 35%),
+      radial-gradient(circle at 30% 15%, #5b4e8a 0%, #3c3264 55%, #2a2140 100%);
   }
   html.tema-roxo .brand h1,
   html.tema-roxo .clock .time,
@@ -844,15 +844,15 @@
   html.tema-roxo button.primary,
   html.tema-roxo .msgs-compor button,
   html.tema-roxo #bloqAssumir {
-    background: #4c2089;
+    background: #6d4ea8;
     color: #fff;
     border: 1px solid rgba(255,255,255,0.25);
     border-radius: 16px;
   }
-  html.tema-roxo .msg-bolha.minha { background: #4c2089; color: #fff; }
+  html.tema-roxo .msg-bolha.minha { background: #6d4ea8; color: #fff; }
   html.tema-roxo .msg-bolha.minha .msg-hora { color: rgba(255,255,255,0.65); }
-  html.tema-roxo .msgs-badge { background: #fff; color: #3a1868; }
-  html.tema-roxo .msgs-contato.ativo { background: #4c2089; color: #fff; border-color: rgba(255,255,255,0.25); }
+  html.tema-roxo .msgs-badge { background: #fff; color: #3c3264; }
+  html.tema-roxo .msgs-contato.ativo { background: #6d4ea8; color: #fff; border-color: rgba(255,255,255,0.25); }
   html.tema-roxo .chip.ativo { color: #fff; }
   html.tema-roxo .main-card { display: flex; flex-direction: column; }
   html.tema-roxo .call-room { margin-top: auto; padding-top: 24px; }
@@ -879,11 +879,11 @@
     padding: 6px 18px;
     background: rgba(255,255,255,0.6);
     border-radius: 999px;
-    color: #3a1868;
+    color: #3c3264;
     font-weight: 800;
     font-size: 30px;
   }
-  html.tema-roxo .brasao img { filter: drop-shadow(0 4px 10px rgba(50,20,80,0.35)); }
+  html.tema-roxo .brasao img { filter: drop-shadow(0 4px 10px rgba(91,78,138,0.35)); }
   html.tema-roxo .repetir-btn,
   html.tema-roxo .trocar-btn,
   html.tema-roxo .operador button,
@@ -901,11 +901,11 @@
     border-radius: 16px;
     text-shadow: 0 1px 3px rgba(0,0,0,0.3);
   }
-  html.tema-roxo #overlay, html.tema-roxo #bloqueado { background: rgba(30,16,52,0.94); color: #fff; }
-  html.tema-roxo #overlay p, html.tema-roxo #bloqueado p { color: #e5d7f3; }
-  html.tema-roxo #bloqueado h2 { color: #d9b3ff; }
+  html.tema-roxo #overlay, html.tema-roxo #bloqueado { background: rgba(42,33,64,0.94); color: #fff; }
+  html.tema-roxo #overlay p, html.tema-roxo #bloqueado p { color: #ede4f8; }
+  html.tema-roxo #bloqueado h2 { color: #d8c4f5; }
   html.tema-roxo #bloqSair { background: rgba(255,255,255,0.12); color: #fff; }
-  html.tema-roxo #diagnostico { color: #6a1b9a; }
+  html.tema-roxo #diagnostico { color: #5b3f91; }
   html.tema-roxo #view-picker header {
     justify-content: center;
     border-bottom: none;
@@ -939,7 +939,7 @@
   html.tema-rosa .faixa-campanha { background: linear-gradient(90deg, #6b1a3f, #8a2a56 55%, #a8456e); }
   html.tema-azul .faixa-campanha { background: linear-gradient(90deg, #0d3b66, #145a9e 55%, #1f7fc7); }
   html.tema-vermelho .faixa-campanha { background: linear-gradient(90deg, #6b1414, #9e1f1f 55%, #c72f2f); }
-  html.tema-roxo .faixa-campanha { background: linear-gradient(90deg, #3a1868, #5a2aa0 55%, #7c3aed); }
+  html.tema-roxo .faixa-campanha { background: linear-gradient(90deg, #5b3f91, #7a59b8 55%, #a07fd4); }
   .faixa-campanha svg { flex: none; }
   /* a tela do consultório centraliza o card com flex, então lá a faixa vai fixa no topo
      (senão ela entra como item do flex e fica ao lado do card) */
